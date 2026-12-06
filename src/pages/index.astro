@@ -8,12 +8,12 @@ const directions = "https://maps.app.goo.gl/YQ9bGvnN8THYfT526";
 const directions2 = "https://maps.app.goo.gl/D7iWQNJV8Wrsyj4W6";
 const embed = `https://maps.google.com/maps?q=Dental+glow,+${dest}&z=16&output=embed`;
 const services = [
-  ["Limpieza dental", "Elimina sarro y placa para cuidar dientes y encías."],
-  ["Blanqueamiento dental", "Aclara el tono de tus dientes."],
-  ["Ortodoncia", "Corrige la posición de los dientes y la mordida."],
+  ["Limpieza dental", "Quita sarro y placa; cuida dientes y encías."],
+  ["Blanqueamiento dental", "Aclara el tono de los dientes."],
+  ["Ortodoncia", "Alinea los dientes y corrige la mordida."],
   ["Odontopediatría", "Atención dental para niñas y niños."],
-  ["Prótesis fija y removible", "Reemplaza dientes perdidos para masticar y sonreír con confianza."],
-  ["Cirugía dental", "Procedimientos quirúrgicos de la boca y los dientes."],
+  ["Prótesis fija y removible", "Reponen dientes perdidos para masticar y sonreír."],
+  ["Cirugía dental", "Procedimientos quirúrgicos en boca y dientes."],
 ];
 ---
 <!doctype html>
@@ -63,13 +63,11 @@ h3{font-size:1.15rem;line-height:1.3;font-weight:600;color:var(--navy)}
 .hero{padding:56px 0 72px}
 .hero .wrap{display:grid;gap:40px;align-items:stretch}
 .hero-text{align-self:center}
-.hero-text>p{margin:20px 0 32px;max-width:32em;color:var(--mute);font-size:1.15rem}
-.contact{background:var(--navy);color:#e8eef6;border-radius:18px;padding:28px}
-.contact dt{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:#9fb3cc;font-weight:600}
-.contact dd{margin:4px 0 22px}
-.contact dd:last-child{margin-bottom:0}
-.contact .tel{display:block;font-size:2.2rem;font-weight:600;color:#fff;text-decoration:none;letter-spacing:-.01em}
-.contact a{color:#fff}
+.hero-text>p{margin:20px 0 0;max-width:32em;color:var(--mute);font-size:1.15rem}
+.contact{background:var(--navy);color:#e8eef6;border-radius:18px;padding:32px;display:grid;gap:18px;align-content:center;justify-items:start}
+.contact .tel{font-size:clamp(2.2rem,5vw,2.8rem);font-weight:600;color:#fff;text-decoration:none;letter-spacing:-.01em;line-height:1.1}
+.contact .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.contact .btn.alt:hover{background:rgba(255,255,255,.12)}
 
 section{padding:72px 0}
 .lead{color:var(--mute);margin-bottom:36px;max-width:38em}
@@ -80,18 +78,17 @@ section{padding:72px 0}
 
 #ubicacion{background:var(--mist)}
 .where{display:grid;gap:32px}
-.where address,.second address{font-style:normal;margin-bottom:14px}
+address{font-style:normal}
 .where h3{margin-bottom:6px}
-.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 26px}
-.hours dt{font-weight:600}
-.hours dd{margin:0}
+.where address{margin-bottom:6px}
+.where .btn{margin-top:20px}
 .map{border:0;width:100%;height:360px;border-radius:18px;background:var(--line)}
-.second{margin-top:48px;padding-top:32px;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:start}
+.second{margin-top:48px;padding-top:32px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}
+.second .btn{margin-top:12px}
 
 #contacto{background:var(--navy);color:#e8eef6}
 #contacto .wrap{display:grid;gap:22px;justify-items:start}
 #contacto h2{color:#fff;margin:0}
-#contacto .tel{font-size:clamp(2rem,7vw,3rem);font-weight:600;color:#fff;text-decoration:none;letter-spacing:-.01em}
 #contacto .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
 #contacto .btn.alt:hover{background:rgba(255,255,255,.12)}
 
@@ -126,25 +123,21 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
 <div class="hero"><div class="wrap">
   <div class="hero-text">
     <h1>Dra. Gloria Salero, cirujana dentista</h1>
-    <p>Atención dental personal en dos consultorios de la Ciudad de México: Tlalpan, cerca de Six Flags México, y La Magdalena Contreras. Agenda tu cita por teléfono o WhatsApp.</p>
+    <p>Atención dental personal en dos consultorios de la Ciudad de México: Tlalpan, cerca de Six Flags México, y La Magdalena Contreras.</p>
+  </div>
+  <div class="contact">
+    <a class="tel num" href={`tel:${tel}`}>56 2566 0310</a>
+    <p>Consultorio principal: lunes a viernes, 10:00 a 19:00. Sábado y domingo, previa cita.</p>
     <div class="cta">
-      <a class="btn" href={`tel:${tel}`}>Llamar al <span class="num">56 2566 0310</span></a>
+      <a class="btn" href={`tel:${tel}`}>Llamar</a>
       <a class="btn alt" href={wa}>Escribir por WhatsApp</a>
     </div>
   </div>
-  <dl class="contact">
-    <dt>Teléfono y WhatsApp</dt>
-    <dd><a class="tel num" href={`tel:${tel}`}>56 2566 0310</a></dd>
-    <dt>Dental Glow, consultorio principal</dt>
-    <dd>Calle Tenosique 546, Col. Pedregal de San Nicolás 3ra Sección, C.P. 14100, Tlalpan<br>Lunes a viernes, 10:00 a 19:00. Sábado y domingo, previa cita.</dd>
-    <dt>Segundo consultorio</dt>
-    <dd>Emiliano Zapata 26, Col. Barros Sierra, C.P. 10380, La Magdalena Contreras<br><a href="#ubicacion">Cómo llegar a los dos consultorios</a></dd>
-  </dl>
 </div></div>
 
 <section id="servicios"><div class="wrap">
   <h2>Servicios</h2>
-  <p class="lead">Atención para toda la familia, desde niñas y niños hasta tratamientos de prótesis y cirugía.</p>
+  <p class="lead">Para toda la familia, desde niñas y niños hasta prótesis y cirugía.</p>
   <ul class="services">
     {services.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
   </ul>
@@ -152,7 +145,6 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
 
 <section id="ubicacion"><div class="wrap">
   <h2>Consultorios</h2>
-  <p class="lead">La Dra. Gloria Salero atiende en dos consultorios. El principal, Dental Glow, está en Pedregal de San Nicolás, en Tlalpan, cerca de Six Flags México.</p>
   <div class="where">
     <div>
       <h3>Dental Glow, consultorio principal</h3>
@@ -161,13 +153,8 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
         Col. Pedregal de San Nicolás 3ra Sección<br>
         C.P. 14100, Tlalpan, Ciudad de México
       </address>
-      <p class="near">Punto de referencia: Six Flags México.</p>
-      <h3>Horario de atención</h3>
-      <dl class="hours">
-        <dt>Lunes a viernes</dt><dd class="num">10:00 a 19:00</dd>
-        <dt>Sábado y domingo</dt><dd>Previa cita</dd>
-      </dl>
-      <a class="btn" href={directions}>Ver en Google Maps</a>
+      <p>Cerca de Six Flags México.</p>
+      <a class="btn" href={directions}>Cómo llegar</a>
     </div>
     <iframe class="map" title="Mapa de Dental Glow, Calle Tenosique 546, Pedregal de San Nicolás" src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
@@ -177,16 +164,15 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
       Emiliano Zapata 26, Col. Barros Sierra<br>
       C.P. 10380, La Magdalena Contreras, Ciudad de México
     </address>
-    <p>Consulta horario y disponibilidad al <a class="num" href={`tel:${tel}`}>56 2566 0310</a>.</p>
-    <a class="btn alt" href={directions2}>Ver en Google Maps</a>
+    <p>Horario y disponibilidad: llama al <a class="num" href={`tel:${tel}`}>56 2566 0310</a>.</p>
+    <a class="btn alt" href={directions2}>Cómo llegar</a>
   </div>
 </div></section>
 
 <section id="contacto"><div class="wrap">
   <h2>Agenda tu cita</h2>
-  <a class="tel num" href={`tel:${tel}`}>56 2566 0310</a>
   <div class="cta">
-    <a class="btn" href={`tel:${tel}`}>Llamar ahora</a>
+    <a class="btn" href={`tel:${tel}`}>Llamar al <span class="num">56 2566 0310</span></a>
     <a class="btn alt" href={wa}>Escribir por WhatsApp</a>
   </div>
 </div></section>
