@@ -25,5 +25,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          # Hostinger FTP logins start in the home dir; the site root is public_html
-          server-dir: ./public_html/
+          # Hostinger FTP logins start in the home dir; the domain root is domains/dragloriasalero.com/public_html
+          server-dir: ./domains/dragloriasalero.com/public_html/
