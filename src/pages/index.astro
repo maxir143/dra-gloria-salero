@@ -2,8 +2,8 @@
 const tel = "+525625660310";
 const wa = "https://wa.me/525625660310?text=Hola%20Dra.%20Salero%2C%20quisiera%20agendar%20una%20cita.";
 const dest = "Calle+Tenosique+546,+Pedregal+de+San+Nicol%C3%A1s+3ra+Secci%C3%B3n,+14100+Tlalpan,+Ciudad+de+M%C3%A9xico";
-const directions = `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
-const embed = `https://maps.google.com/maps?q=${dest}&z=15&output=embed`;
+const directions = "https://maps.app.goo.gl/YQ9bGvnN8THYfT526";
+const embed = `https://maps.google.com/maps?q=Dental+glow,+${dest}&z=16&output=embed`;
 const services = [
   ["Limpieza dental", "Elimina sarro y placa para cuidar dientes y encías."],
   ["Blanqueamiento dental", "Aclara el tono de tus dientes."],
@@ -151,7 +151,7 @@ footer{padding:20px 0 28px;text-align:center;font-size:.85rem;color:#4a5a5d}
         <dt>Lunes a viernes</dt><dd class="num">10:00 a 19:00</dd>
         <dt>Sábado y domingo</dt><dd>Previa cita</dd>
       </dl>
-      <a class="btn" href={directions}>Abrir ruta en Google Maps</a>
+      <a class="btn" href={directions}>Ver en Google Maps</a>
     </div>
     <iframe class="map" title="Mapa del consultorio de la Dra. Gloria Salero, Calle Tenosique 546, Pedregal de San Nicolás" src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
