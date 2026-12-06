@@ -13,7 +13,7 @@ Astro, static output (`output: "static"`). GitHub Action builds `dist/` and publ
 Families from the neighborhood (Pedregal de San Nicolás, Tlalpan, CDMX), including parents looking for pediatric dental care, and patients who need surgery or prosthetics. They arrive wanting to call or message the office and book an appointment.
 
 ## Product Purpose
-Single landing page for the private dental practice of Dra. Gloria Salero, cirujana dentista. Success is a visitor calling 56 2566 0310 or opening WhatsApp.
+Single landing page for Dental Glow, the new and main dental practice of Dra. Gloria Salero, cirujana dentista (Google Maps listing: "Dental glow", Tenosique 546). Success is a visitor calling 56 2566 0310 or opening WhatsApp.
 
 ## Positioning
 Personal, close attention from the doctor herself (confirmed by the user).
