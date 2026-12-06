@@ -56,24 +56,23 @@ h1,h2,h3,.brand,.tel{font-family:var(--serif);font-weight:400}
 a{color:var(--blue);text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
-.num{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 svg{display:block;width:1em;height:1em}
 
-header{height:72px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;height:72px;background:#fff;border-bottom:1px solid var(--line)}
 header .wrap{height:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;line-height:1.15;color:var(--navy);text-decoration:none;font-size:1.35rem;letter-spacing:-.01em}
 .brand span{display:grid}
 .logo{width:44px;height:44px;flex:none;color:var(--blue)}
 .brand small{font:500 .68rem/1.4 "Inter Variable",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;text-align:center;transition:background .15s}
+.hact{display:flex;align-items:center;gap:18px}
+.hphone{font-weight:600;font-size:1rem;color:var(--navy);text-decoration:none;padding:12px 0;white-space:nowrap}
+.hphone:hover{color:var(--blue)}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;text-align:center;transition:background .15s}
 .btn:hover{background:var(--blue-dk)}
-.btn.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#168a49}
+.btn.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;background:#168a49}
 .btn.wa:hover{background:#11703a}
 .btn.wa svg{width:1.3em;height:1.3em;flex:none}
-.btn.sm{padding:9px 20px;font-size:.95rem}
-.btn.alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
-.btn.alt:hover{background:var(--mist)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 h1{font-size:clamp(3rem,8vw,5.6rem);line-height:1;letter-spacing:-.035em;color:var(--navy);text-wrap:balance}
 h1 em{display:block;margin-top:.12em;font-size:.5em;font-style:italic;letter-spacing:-.02em;color:var(--blue)}
 h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.025em;color:var(--navy);text-wrap:balance}
@@ -82,8 +81,6 @@ h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.025em;color:v
 .hero .wrap{display:grid;gap:40px}
 .hero-text{align-self:center}
 .hero-text p{margin:28px 0 32px;max-width:30em;color:var(--mute);font-size:1.15rem}
-.tel-link{font:400 1.5rem/1 var(--serif);color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line);padding:10px 0 4px}
-.tel-link:hover{border-color:var(--blue)}
 .map-col{display:grid;grid-template-rows:1fr auto;gap:14px}
 .map{border:0;width:100%;height:100%;min-height:340px;border-radius:4px;background:var(--line)}
 .map-col p{font-size:.95rem;color:var(--mute)}
@@ -104,15 +101,11 @@ section{padding:88px 0}
 #ubicacion h2{color:#fff}
 #ubicacion a{color:var(--sky)}
 #ubicacion :focus-visible{outline-color:var(--sky)}
-#ubicacion .btn{background:#fff;color:var(--navy)}
-#ubicacion .btn:hover{background:var(--sky)}
-#ubicacion .btn.wa{background:#168a49;color:#fff}
-#ubicacion .btn.wa:hover{background:#11703a}
 .col h3{font:500 .75rem/1.4 "Inter Variable",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:20px}
 .hours{list-style:none;padding:0;display:grid;gap:10px}
 .hours li{display:flex;justify-content:space-between;gap:16px;color:#fff}
 .hours span{color:#d4deeb;text-align:right}
-.phone{display:block;margin:40px 0 20px;font:400 clamp(2.4rem,5vw,3.4rem)/1 var(--serif);letter-spacing:-.02em;color:#fff!important;text-decoration:none}
+.phone{display:block;margin:32px 0 0;font:400 clamp(2.4rem,5vw,3.4rem)/1 var(--serif);letter-spacing:-.02em;color:#fff!important;text-decoration:none}
 .note{margin-top:16px}
 .office{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,.2)}
 .office:last-child{border:0;margin:0;padding:0}
@@ -123,7 +116,6 @@ section{padding:88px 0}
 
 footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
 
-.bar{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .hero-text,.map-col{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
 .map-col{animation-delay:.12s}
@@ -135,16 +127,21 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
   #servicios .wrap{grid-template-columns:1fr 1.7fr;gap:80px;align-items:start}
   .services li{grid-template-columns:44px 1fr 120px;align-items:start}
   .services img{grid-column:3;grid-row:1;max-width:none}
-  #servicios .head{position:sticky;top:48px}
+  #servicios .head{position:sticky;top:96px}
   #ubicacion{min-height:100svh;display:grid;align-items:center}
   #ubicacion .wrap{grid-template-columns:1fr 1.2fr;gap:88px;align-items:start}
 }
 @media (max-width:899px){
-  body{padding-bottom:76px}
-  header .btn.wa{display:none}
   section{padding:64px 0}
-  .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:10}
-  .bar .btn{flex:1}
+}
+@media (max-width:559px){
+  .brand{font-size:1.1rem}
+  .brand small{display:none}
+  .logo{width:36px;height:36px}
+  .hact{gap:10px}
+  .hphone{font-size:.95rem}
+  .btn.wa{width:44px;padding:0}
+  .btn.wa .lbl{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-text,.map-col{animation:none}}
 </style>
@@ -152,7 +149,10 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
 <body>
 <header><div class="wrap">
   <a class="brand" href="#"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.500 2.500C4.800 2.500 3 4.600 3 7.300c0 2.100.8 3.600 1.300 5.600.5 2 .7 8.600 3 8.600 1.800 0 1.600-4.600 4.700-4.600s2.900 4.600 4.700 4.600c2.300 0 2.500-6.600 3-8.600.5-2 1.300-3.500 1.300-5.600 0-2.700-1.800-4.800-4.500-4.800-1.800 0-2.800.9-4.500.9s-2.700-.9-4.500-.9z"/></svg><span>Dra. Gloria Salero<small>Cirujana dentista</small></span></a>
-  <a class="btn sm wa" href={wa}><Fragment set:html={waIcon} />WhatsApp</a>
+  <div class="hact">
+    <a class="hphone num" href={`tel:${tel}`}>56 2566 0310</a>
+    <a class="btn wa" href={wa} aria-label="WhatsApp"><Fragment set:html={waIcon} /><span class="lbl">WhatsApp</span></a>
+  </div>
 </div></header>
 
 <main>
@@ -160,10 +160,6 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
   <div class="hero-text">
     <h1>Dra. Gloria Salero<em>Cirujana dentista</em></h1>
     <p>Limpieza, blanqueamiento, ortodoncia, odontopediatría, prótesis y cirugía dental, con atención personal de la doctora en dos consultorios de la Ciudad de México.</p>
-    <div class="cta">
-      <a class="btn wa" href={wa}><Fragment set:html={waIcon} />Escribir por WhatsApp</a>
-      <a class="tel-link num" href={`tel:${tel}`}>56 2566 0310</a>
-    </div>
   </div>
   <div class="map-col">
     <iframe class="map" title="Mapa de Dental Glow, Calle Tenosique 546, Pedregal de San Nicolás" src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -185,13 +181,12 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
   <div class="col">
     <h2>Agenda tu cita</h2>
     <a class="phone num" href={`tel:${tel}`}>56 2566 0310</a>
-    <div class="cta"><a class="btn" href={`tel:${tel}`}>Llamar</a><a class="btn wa" href={wa}><Fragment set:html={waIcon} />WhatsApp</a></div>
     <h3 style="margin-top:56px">Disponibilidad</h3>
     <ul class="hours">
       <li>Lunes a viernes <span class="num">10:00 a 19:00</span></li>
       <li>Sábado y domingo <span>Previa cita</span></li>
     </ul>
-    <p class="note">La Magdalena Contreras, horario: llama al <a class="num" href={`tel:${tel}`}>56 2566 0310</a>.</p>
+    <p class="note">Para más información llama al <a class="num" href={`tel:${tel}`}>56 2566 0310</a>.</p>
   </div>
   <div class="col">
     <h3>Consultorios</h3>
@@ -211,9 +206,5 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
 
 <footer>© 2026 Dra. Gloria Salero · Cirujana Dentista · CDMX</footer>
 
-<nav class="bar" aria-label="Contacto rápido">
-  <a class="btn wa" href={wa}><Fragment set:html={waIcon} />WhatsApp</a>
-  <a class="btn alt" href={`tel:${tel}`}>Llamar</a>
-</nav>
 </body>
 </html>
