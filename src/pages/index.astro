@@ -156,12 +156,10 @@ section{padding:88px 0}
 .office:last-child{border:0;margin:0;padding:0}
 .office h4{font:400 1.6rem/1.2 var(--serif);color:#fff;margin-bottom:8px}
 .office address{font-style:normal}
-.oline{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;margin-top:6px}
-.office .otel{font-weight:600;padding:10px 0}
-.office .owa{display:inline-flex;padding:10px;margin:0 -10px 0 -4px}
-.office .owa svg{width:26px;height:26px;color:#4ade80}
-.office .go{display:inline-flex;align-items:center;gap:8px;padding:10px 0;font-weight:600}
-.office .go svg{font-size:22px}
+.oline{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-top:6px}
+.oline span{color:var(--sky)}
+.office .ol{display:inline-flex;align-items:center;gap:8px;padding:10px 0;font-weight:600}
+.office .ol svg{width:22px;height:22px;flex:none}
 
 footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
 
@@ -235,18 +233,18 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
       <h4>Tlalpan</h4>
       <address>Calle Tenosique 546, Col. Pedregal de San Nicolás 3ra Sección<br>C.P. 14100, Tlalpan, Ciudad de México</address>
       <div class="oline">
-        <a class="otel num" href={`tel:${tel}`}>56 2566 0310</a>
-        <a class="owa" href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp, Tlalpan"><Fragment set:html={waIcon} /></a>
-        <a class="go" href={directions} target="_blank" rel="noopener noreferrer"><Fragment set:html={pin} />Cómo llegar</a>
+        <a class="ol num" href={wa} target="_blank" rel="noopener noreferrer"><Fragment set:html={waIcon} />56 2566 0310</a>
+        <span aria-hidden="true">·</span>
+        <a class="ol" href={directions} target="_blank" rel="noopener noreferrer"><Fragment set:html={pin} />Cómo llegar</a>
       </div>
     </div>
     <div class="office">
       <h4>La Magdalena Contreras</h4>
       <address>Emiliano Zapata 26, Col. Barros Sierra<br>C.P. 10380, La Magdalena Contreras, Ciudad de México</address>
       <div class="oline">
-        <a class="otel num" href={`tel:${tel2}`}>55 8105 5999</a>
-        <a class="owa" href={wa2} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp, La Magdalena Contreras"><Fragment set:html={waIcon} /></a>
-        <a class="go" href={directions2} target="_blank" rel="noopener noreferrer"><Fragment set:html={pin} />Cómo llegar</a>
+        <a class="ol num" href={wa2} target="_blank" rel="noopener noreferrer"><Fragment set:html={waIcon} />55 8105 5999</a>
+        <span aria-hidden="true">·</span>
+        <a class="ol" href={directions2} target="_blank" rel="noopener noreferrer"><Fragment set:html={pin} />Cómo llegar</a>
       </div>
     </div>
   </div>
