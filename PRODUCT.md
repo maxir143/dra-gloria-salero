@@ -27,7 +27,7 @@ Personal, close attention from the doctor herself (confirmed by the user).
 
 ## Capabilities and Constraints
 Services (confirmed): limpiezas dentales, blanqueamiento dental, ortodoncia, odontopediatría, prótesis fija y removible, cirugía dental.
-Hero cédula line ("Cédula profesional 01234567 · UNAM") is commented out in `index.astro` until the real cédula number is supplied. Undecided: prices, appointment booking system, social links.
+Hero shows "Cédula profesional 09978312 · UNAM" (confirmed by the user). Undecided: prices, appointment booking system, social links.
 
 ## Evidence on Hand
 None. No photos, logo, testimonials, or credentials were supplied. Future work must not fabricate any of them (no stock "patients", no invented reviews or years of experience).
