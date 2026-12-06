@@ -11,17 +11,17 @@ const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const pin = svg('<path d="M12 21s7-6.100 7-11a7 7 0 1 0-14 0c0 4.900 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>');
 const services = [
   [svg('<path d="M12 3l1.800 4.700 4.700 1.800-4.700 1.800L12 16l-1.800-4.700L5.500 9.500l4.700-1.800z"/><path d="M19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"/>'),
-    "Limpieza dental", "Elimina el sarro y la placa acumulados en dientes y encías. Es la base para prevenir caries y problemas de encías."],
+    "Limpieza dental", "Elimina el sarro y la placa acumulados en dientes y encías. Es la base para prevenir caries y problemas de encías.", ["limpieza", "Espejo dental revisando los dientes de una paciente"]],
   [svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'),
-    "Blanqueamiento dental", "Aclara el tono de los dientes manchados por café, té, tabaco o el paso del tiempo."],
+    "Blanqueamiento dental", "Aclara el tono de los dientes manchados por café, té, tabaco o el paso del tiempo.", ["blanqueamiento", "Guía de tonos de dientes junto a la sonrisa de un joven"]],
   [svg('<rect x="5" y="9" width="4" height="6" rx="1"/><rect x="15" y="9" width="4" height="6" rx="1"/><path d="M2 12h3M9 12h6M19 12h3"/>'),
-    "Ortodoncia", "Alinea los dientes y corrige la mordida para masticar mejor y facilitar la higiene."],
+    "Ortodoncia", "Alinea los dientes y corrige la mordida para masticar mejor y facilitar la higiene.", ["ortodoncia", "Modelo dental con brackets"]],
   [svg('<circle cx="12" cy="12" r="9"/><path d="M8.500 14.500c.9 1.200 2 1.800 3.500 1.800s2.600-.6 3.500-1.800M9 9.500h.01M15 9.500h.01"/>'),
     "Odontopediatría", "Atención dental para niñas y niños: revisión, prevención y tratamiento con trato cuidadoso."],
   [svg('<path d="M3 7l4.500 4L12 4l4.500 7L21 7l-2 11H5z"/><path d="M5 21h14"/>'),
-    "Prótesis fija y removible", "Reponen uno o varios dientes perdidos. La fija se cementa en la boca; la removible se retira para limpiarla."],
+    "Prótesis fija y removible", "Reponen uno o varios dientes perdidos. La fija se cementa en la boca; la removible se retira para limpiarla.", ["protesis", "Moldes dentales de yeso"]],
   [svg('<path d="M3 21l7-7"/><path d="M10 14l-1-1 8-9 3 3-9 8z"/>'),
-    "Cirugía dental", "Procedimientos quirúrgicos en boca y dientes. La doctora valora tu caso en consulta."],
+    "Cirugía dental", "Procedimientos quirúrgicos en boca y dientes. La doctora valora tu caso en consulta.", ["cirugia", "Extracción dental con fórceps"]],
 ];
 ---
 <!doctype html>
@@ -88,6 +88,7 @@ section{padding:88px 0}
 .lead{margin-top:16px;color:var(--mute);max-width:24em}
 .services{list-style:none;padding:0;border-top:1px solid var(--navy)}
 .services li{display:grid;grid-template-columns:44px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+.services img{grid-column:2;width:100%;height:auto;max-width:200px;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:var(--mist)}
 .services .ic{font-size:44px;color:var(--blue)}
 .services h3{font-size:1.65rem;line-height:1.2;letter-spacing:-.015em;color:var(--navy);margin-bottom:6px}
 .services p{color:var(--mute);max-width:36em}
@@ -124,6 +125,8 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
   .map-col{min-height:520px}
   #servicios{min-height:100svh;display:grid;align-items:center}
   #servicios .wrap{grid-template-columns:1fr 1.7fr;gap:80px;align-items:start}
+  .services li{grid-template-columns:44px 1fr 120px;align-items:start}
+  .services img{grid-column:3;grid-row:1;max-width:none}
   #servicios .head{position:sticky;top:48px}
   #ubicacion{min-height:100svh;display:grid;align-items:center}
   #ubicacion .wrap{grid-template-columns:1fr 1.2fr;gap:88px;align-items:start}
@@ -166,7 +169,7 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
     <p class="lead">Para toda la familia, desde niñas y niños hasta prótesis y cirugía.</p>
   </div>
   <ul class="services">
-    {services.map(([icon, name, text]) => <li><span class="ic" set:html={icon} /><div><h3>{name}</h3><p>{text}</p></div></li>)}
+    {services.map(([icon, name, text, img]) => <li><span class="ic" set:html={icon} /><div><h3>{name}</h3><p>{text}</p></div>{img && <img src={`/img/${img[0]}.webp`} alt={img[1]} width="480" height="600" loading="lazy" decoding="async">}</li>)}
   </ul>
 </div></section>
 
