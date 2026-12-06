@@ -3,6 +3,7 @@ const tel = "+525625660310";
 const wa = "https://wa.me/525625660310?text=Hola%20Dra.%20Salero%2C%20quisiera%20agendar%20una%20cita.";
 const dest = "Calle+Tenosique+546,+Pedregal+de+San+Nicol%C3%A1s+3ra+Secci%C3%B3n,+14100+Tlalpan,+Ciudad+de+M%C3%A9xico";
 const directions = "https://maps.app.goo.gl/YQ9bGvnN8THYfT526";
+const directions2 = "https://maps.app.goo.gl/D7iWQNJV8Wrsyj4W6";
 const embed = `https://maps.google.com/maps?q=Dental+glow,+${dest}&z=16&output=embed`;
 const services = [
   ["Limpieza dental", "Elimina sarro y placa para cuidar dientes y encías."],
@@ -71,11 +72,14 @@ section{padding:56px 0}
 
 #ubicacion{background:var(--soft)}
 .where{display:grid;gap:28px}
-.where address{font-style:normal;margin-bottom:16px}
+.where address{font-style:normal;margin-bottom:12px}
 .near{margin-bottom:20px}
 .hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 24px}
 .hours dt{font-weight:600}
 .hours dd{margin:0}
+.second{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:start}
+.second address{font-style:normal}
+.where h3{margin-bottom:6px}
 .map{border:0;width:100%;height:340px;border-radius:14px;background:var(--line)}
 
 #contacto{background:var(--dark);color:#fff}
@@ -119,8 +123,8 @@ footer{padding:20px 0 28px;text-align:center;font-size:.85rem;color:#4a5a5d}
     </div>
   </div>
   <dl class="visit">
-    <dt>Dirección</dt>
-    <dd>Calle Tenosique 546, Col. Pedregal de San Nicolás 3ra Sección, C.P. 14100</dd>
+    <dt>Consultorio principal</dt>
+    <dd>Calle Tenosique 546, Col. Pedregal de San Nicolás 3ra Sección, C.P. 14100, Tlalpan<br><a href="#ubicacion">También en La Magdalena Contreras</a></dd>
     <dt>Horario</dt>
     <dd>Lunes a viernes, 10:00 a 19:00<br>Sábado y domingo, previa cita</dd>
     <dt>Teléfono y WhatsApp</dt>
@@ -138,9 +142,10 @@ footer{padding:20px 0 28px;text-align:center;font-size:.85rem;color:#4a5a5d}
 
 <section id="ubicacion"><div class="wrap">
   <h2>Cómo llegar</h2>
-  <p class="lead">Dental Glow está en la colonia Pedregal de San Nicolás, en Tlalpan, cerca de Six Flags México.</p>
+  <p class="lead">Dental Glow tiene dos consultorios. El principal está en la colonia Pedregal de San Nicolás, en Tlalpan, cerca de Six Flags México.</p>
   <div class="where">
     <div>
+      <h3>Consultorio principal</h3>
       <address>
         Calle Tenosique 546<br>
         Col. Pedregal de San Nicolás 3ra Sección<br>
@@ -155,6 +160,15 @@ footer{padding:20px 0 28px;text-align:center;font-size:.85rem;color:#4a5a5d}
       <a class="btn" href={directions}>Ver en Google Maps</a>
     </div>
     <iframe class="map" title="Mapa de Dental Glow, Calle Tenosique 546, Pedregal de San Nicolás" src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <div class="second">
+    <h3>Segundo consultorio</h3>
+    <address>
+      Emiliano Zapata 26, Col. Barros Sierra<br>
+      C.P. 10380, La Magdalena Contreras, Ciudad de México
+    </address>
+    <p>Consulta horario y disponibilidad al <a class="num" href={`tel:${tel}`}>56 2566 0310</a>.</p>
+    <a class="btn alt" href={directions2}>Ver en Google Maps</a>
   </div>
 </div></section>
 
