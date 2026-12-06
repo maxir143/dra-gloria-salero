@@ -27,7 +27,7 @@ Personal, close attention from the doctor herself (confirmed by the user).
 
 ## Capabilities and Constraints
 Services (confirmed): limpiezas dentales, blanqueamiento dental, ortodoncia, odontopediatría, prótesis fija y removible, cirugía dental.
-Undecided: prices, appointment booking system, social links, professional license number.
+Hero shows "Cédula profesional 01234567 · UNAM" (number supplied by the user; looks like a placeholder, confirm before launch). Undecided: prices, appointment booking system, social links.
 
 ## Evidence on Hand
 None. No photos, logo, testimonials, or credentials were supplied. Future work must not fabricate any of them (no stock "patients", no invented reviews or years of experience).
