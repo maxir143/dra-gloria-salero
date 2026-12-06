@@ -1,11 +1,14 @@
-name: build-deploy-branch
+name: deploy-hostinger
 on:
   push:
     branches: [main]
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +18,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: peaceiris/actions-gh-pages@v4
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: deploy
-          publish_dir: dist
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          # Hostinger FTP accounts are usually rooted at public_html. If yours is rooted
+          # at the home dir, use ./domains/dragloriasalero.com/public_html/
+          server-dir: ./
