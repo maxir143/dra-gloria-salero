@@ -20,7 +20,8 @@ Personal, close attention from the doctor herself (confirmed by the user).
 
 ## Operating Context
 - Address: Calle Tenosique 546, Col. Pedregal de San Nicolás 3ra Sección, C.P. 14100, Tlalpan, CDMX.
-- Hours: Monday to Friday, 10:00 to 19:00. Saturday and Sunday by appointment only.
+- Second office: Emiliano Zapata 26, Col. Barros Sierra, C.P. 10380, La Magdalena Contreras (hours and phone not confirmed; site says to call the main number).
+- Hours (main office): Monday to Friday, 10:00 to 19:00. Saturday and Sunday by appointment only.
 - Contact: phone and WhatsApp only, 5625660310 (`+525625660310`). No contact forms.
 - Language: Spanish (es-MX).
 
