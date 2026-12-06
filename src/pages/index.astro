@@ -2,6 +2,7 @@
 import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource-variable/inter";
 const tel = "+525625660310";
+const tel2 = "+525581055999";
 const wa = "https://wa.me/525625660310?text=Hola%20Dra.%20Salero%2C%20quisiera%20agendar%20una%20cita.";
 const dest = "Calle+Tenosique+546,+Pedregal+de+San+Nicol%C3%A1s+3ra+Secci%C3%B3n,+14100+Tlalpan,+Ciudad+de+M%C3%A9xico";
 const directions = "https://maps.app.goo.gl/YQ9bGvnN8THYfT526";
@@ -84,7 +85,7 @@ const services = [
       name: "Dra. Gloria Salero, La Magdalena Contreras",
       url: site,
       image: `${site}og.png`,
-      telephone: tel,
+      telephone: tel2,
       medicalSpecialty: "Dentistry",
       hasMap: directions2,
       address: { "@type": "PostalAddress", streetAddress: "Emiliano Zapata 26, Barros Sierra", addressLocality: "La Magdalena Contreras", addressRegion: "Ciudad de México", postalCode: "10380", addressCountry: "MX" },
@@ -154,6 +155,7 @@ section{padding:88px 0}
 .office:last-child{border:0;margin:0;padding:0}
 .office h4{font:400 1.6rem/1.2 var(--serif);color:#fff;margin-bottom:8px}
 .office address{font-style:normal}
+.office .otel{display:block;margin-top:6px;font-weight:600}
 .office .go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 0;font-weight:600}
 .office .go svg{font-size:22px}
 
@@ -226,13 +228,15 @@ footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
   <div class="col">
     <h3>Consultorios</h3>
     <div class="office">
-      <h4>Dental Glow</h4>
+      <h4>Tlalpan</h4>
       <address>Calle Tenosique 546, Col. Pedregal de San Nicolás 3ra Sección<br>C.P. 14100, Tlalpan, Ciudad de México</address>
+      <a class="otel num" href={`tel:${tel}`}>56 2566 0310</a>
       <a class="go" href={directions} target="_blank" rel="noopener noreferrer"><Fragment set:html={pin} />Cómo llegar</a>
     </div>
     <div class="office">
-      <h4>Emiliano Zapata</h4>
+      <h4>La Magdalena Contreras</h4>
       <address>Emiliano Zapata 26, Col. Barros Sierra<br>C.P. 10380, La Magdalena Contreras, Ciudad de México</address>
+      <a class="otel num" href={`tel:${tel2}`}>55 8105 5999</a>
       <a class="go" href={directions2} target="_blank" rel="noopener noreferrer"><Fragment set:html={pin} />Cómo llegar</a>
     </div>
   </div>
