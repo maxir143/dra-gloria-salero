@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/inter";
 const tel = "+525625660310";
 const wa = "https://wa.me/525625660310?text=Hola%20Dra.%20Salero%2C%20quisiera%20agendar%20una%20cita.";
 const dest = "Calle+Tenosique+546,+Pedregal+de+San+Nicol%C3%A1s+3ra+Secci%C3%B3n,+14100+Tlalpan,+Ciudad+de+M%C3%A9xico";
@@ -36,73 +38,82 @@ const services = [
   },
 })} />
 <style is:global>
-:root{--teal:#0e7c86;--dark:#0b3c42;--soft:#eaf6f7;--ink:#1d2b2e;--line:#d6e8ea}
+:root{--blue:#1a5fd0;--blue-dk:#1449a3;--navy:#0e2038;--ink:#16263b;--mute:#4b5d73;--mist:#f3f7fb;--line:#dce6f0;--tint:#e6effa}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-::selection{background:var(--teal);color:#fff}
-a{color:var(--teal);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{padding:14px 0;border-bottom:1px solid var(--line)}
+body{font:17px/1.65 "Inter Variable",system-ui,sans-serif;color:var(--ink);background:#fff;scrollbar-color:var(--blue) var(--mist)}
+h1,h2,h3,.brand,.tel{font-family:"Outfit Variable","Inter Variable",system-ui,sans-serif}
+::selection{background:var(--blue);color:#fff}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:700;color:var(--dark)}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;text-align:center}
-.btn.alt{background:#fff;color:var(--teal);border:2px solid var(--teal);padding:10px 22px}
+.brand{font-weight:600;color:var(--navy);letter-spacing:-.01em}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;text-align:center;transition:background .15s}
+.btn:hover{background:var(--blue-dk)}
+.btn.alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn.alt:hover{background:var(--tint)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;color:var(--dark);text-wrap:balance}
-h2{color:var(--dark);font-size:1.7rem;line-height:1.2;margin-bottom:8px}
-h3{color:var(--dark);font-size:1.1rem;line-height:1.3}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--navy);text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.5vw,2.4rem);line-height:1.15;font-weight:600;letter-spacing:-.02em;color:var(--navy);margin-bottom:12px}
+h3{font-size:1.15rem;line-height:1.3;font-weight:600;color:var(--navy)}
 .num{font-variant-numeric:tabular-nums}
 
-.hero{background:var(--soft);padding:56px 0}
-.hero .wrap{display:grid;gap:32px;align-items:center}
-.hero-text>p{margin:16px 0 28px;max-width:34em}
-.visit{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-.visit dt{font-size:.85rem;color:#4a5a5d;font-weight:600}
-.visit dd{margin:0 0 14px}
-.visit dd:last-child{margin-bottom:0}
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;gap:40px;align-items:stretch}
+.hero-text{align-self:center}
+.hero-text>p{margin:20px 0 32px;max-width:32em;color:var(--mute);font-size:1.15rem}
+.contact{background:var(--navy);color:#e8eef6;border-radius:18px;padding:28px}
+.contact dt{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:#9fb3cc;font-weight:600}
+.contact dd{margin:4px 0 22px}
+.contact dd:last-child{margin-bottom:0}
+.contact .tel{display:block;font-size:2.2rem;font-weight:600;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.contact a{color:#fff}
 
-section{padding:56px 0}
-.lead{color:#3c4d50;margin-bottom:28px;max-width:36em}
-.services{list-style:none;padding:0;display:grid;gap:0 40px}
-.services li{border-top:1px solid var(--line);padding:16px 0}
-.services p{color:#3c4d50}
+section{padding:72px 0}
+.lead{color:var(--mute);margin-bottom:36px;max-width:38em}
+.services{list-style:none;padding:0;display:grid;border-top:1px solid var(--line)}
+.services li{border-bottom:1px solid var(--line);padding:22px 0}
+.services h3{margin-bottom:4px}
+.services p{color:var(--mute)}
 
-#ubicacion{background:var(--soft)}
-.where{display:grid;gap:28px}
-.where address{font-style:normal;margin-bottom:12px}
-.near{margin-bottom:20px}
-.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 24px}
+#ubicacion{background:var(--mist)}
+.where{display:grid;gap:32px}
+.where address,.second address{font-style:normal;margin-bottom:14px}
+.where h3{margin-bottom:6px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 26px}
 .hours dt{font-weight:600}
 .hours dd{margin:0}
-.second{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:start}
-.second address{font-style:normal}
-.where h3{margin-bottom:6px}
-.map{border:0;width:100%;height:340px;border-radius:14px;background:var(--line)}
+.map{border:0;width:100%;height:360px;border-radius:18px;background:var(--line)}
+.second{margin-top:48px;padding-top:32px;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:start}
 
-#contacto{background:var(--dark);color:#fff}
-#contacto .wrap{display:grid;gap:20px;justify-items:start}
+#contacto{background:var(--navy);color:#e8eef6}
+#contacto .wrap{display:grid;gap:22px;justify-items:start}
 #contacto h2{color:#fff;margin:0}
-#contacto .tel{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:700;color:#fff;text-decoration:none}
-#contacto .btn.alt{border-color:#fff;background:transparent;color:#fff}
+#contacto .tel{font-size:clamp(2rem,7vw,3rem);font-weight:600;color:#fff;text-decoration:none;letter-spacing:-.01em}
+#contacto .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+#contacto .btn.alt:hover{background:rgba(255,255,255,.12)}
 
-footer{padding:20px 0 28px;text-align:center;font-size:.85rem;color:#4a5a5d}
+footer{padding:24px 0 32px;text-align:center;font-size:.85rem;color:var(--mute)}
 
 .bar{display:none}
-@media (min-width:800px){
-  .hero{padding:80px 0}
-  .hero .wrap{grid-template-columns:1.3fr 1fr}
-  .services{grid-template-columns:1fr 1fr}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.hero-text,.contact{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+.contact{animation-delay:.12s}
+@media (min-width:860px){
+  .hero{padding:88px 0 104px}
+  .hero .wrap{grid-template-columns:1.25fr 1fr}
+  .services{grid-template-columns:1fr 1fr;column-gap:56px}
   .where{grid-template-columns:1fr 1.2fr;align-items:start}
 }
-@media (max-width:799px){
-  body{padding-bottom:72px}
+@media (max-width:859px){
+  body{padding-bottom:76px}
   header .btn{display:none}
   .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:10}
   .bar .btn{flex:1}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-text,.contact{animation:none}}
 </style>
 </head>
 <body>
@@ -121,9 +132,9 @@ footer{padding:20px 0 28px;text-align:center;font-size:.85rem;color:#4a5a5d}
       <a class="btn alt" href={wa}>Escribir por WhatsApp</a>
     </div>
   </div>
-  <dl class="visit">
+  <dl class="contact">
     <dt>Teléfono y WhatsApp</dt>
-    <dd class="num">56 2566 0310</dd>
+    <dd><a class="tel num" href={`tel:${tel}`}>56 2566 0310</a></dd>
     <dt>Dental Glow, consultorio principal</dt>
     <dd>Calle Tenosique 546, Col. Pedregal de San Nicolás 3ra Sección, C.P. 14100, Tlalpan<br>Lunes a viernes, 10:00 a 19:00. Sábado y domingo, previa cita.</dd>
     <dt>Segundo consultorio</dt>
